@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quên Mật Khẩu</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <style>
+        body {
+            font-family: Arial;
+            background-image: url("https://i.postimg.cc/90KrCQKV/photo-1615716175512-6547ed615375.avif");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        
+        .register-card {
+            width: 420px;
+            max-width: 100%;
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .register-icon {
+            font-size: 48px;
+            color: #558cec;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #558cec;
+            font-size: 18px;
+        }
+
+        .input-with-icon .form-control {
+            padding-left: 42px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 18px;
+            background-color: #558cec;
+            border: none;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .login-link a {
+            color: #558cec;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background-color: #e6f7e8;
+            color: #256029;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .bottom-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 260px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background-color: #f1f5ff;
+            color: #2f4f8b;
+            border: 1px solid #d3d9f3;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #e6edff;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <div class="register-icon"><i class="fa fa-unlock"></i></div>
+        <h2><b>Quên Mật Khẩu</b></h2>
+        <form id="forgotPasswordForm">
+            <div class="form-group">
+                <label for="email">Email đã quên:</label>
+                <div class="input-with-icon">
+                    <span class="input-icon"><i class="fa fa-envelope"></i></span>
+                    <input type="email" class="form-control" id="email" placeholder="Nhập email của bạn" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="sendCodeBtn">Gửi mã</button>
+            <div class="success-message" id="successMessage" role="status" aria-live="polite" tabindex="-1">Đã gửi mã về mail trên - vui lòng check email.</div>
+        </form>
+        <div class="bottom-actions">
+            <a href="https://anh201583-wq.github.io/TrangBaiTap-html/" class="back-btn">← Quay lại Trang Bài Tập</a>
+            <div class="login-link">
+                <p>Đã nhớ mật khẩu? <a href="https://anh201583-wq.github.io/web-login-html/">Đăng nhập ngay</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('forgotPasswordForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var emailInput = document.getElementById('email');
+            var successMessage = document.getElementById('successMessage');
+            if (emailInput.value.trim() === '') {
+                emailInput.focus();
+                return;
+            }
+            successMessage.style.display = 'block';
+            successMessage.textContent = 'Đã gửi mã về mail trên - vui lòng check email.';
+        });
+    </script>
+</body>
+</html>
